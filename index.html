@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formulario con validación (DAW)</title>
+
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Formulario de registro</h1>
+            <p>Validación en el cliente con JavaScript + expresiones regulares.</p>
+        </header>
+
+        <!--
+      SECCIÓN: Formulario
+      - novalidate desactiva la validación nativa del navegador
+        para que practiques la validación hecha en JS.
+    -->
+        <form id="registroForm" class="card" novalidate>
+
+            <!-- SECCIÓN: Datos personales -->
+            <section class="section">
+                <h2>Datos personales</h2>
+
+                <!-- Campo: Nombre -->
+                <div class="field">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej.Marta"  
+                        autocomplete="given-name" required />
+                    <small class="help">Solo letras y espacios (2 a 40 caracteres).</small>
+                    <p class="error" id="error-nombre" aria-live="polite"></p>
+                </div>
+
+                <!-- Campo: Apellido 1 -->
+                <div class="field">
+                    <label for="apellido1">Apellido 1</label>
+                    <input type="text" id="apellido1" name="apellido1" placeholder="Ej. García"
+                        autocomplete="family-name" required />
+                    <small class="help">Solo letras y espacios (2 a 40 caracteres).</small>
+                    <p class="error" id="error-apellido1" aria-live="polite"></p>
+                </div>
+
+                <!-- Campo: Apellido 2 -->
+                <div class="field">
+                    <label for="apellido2">Apellido 2</label>
+                    <input type="text" id="apellido2" name="apellido2" placeholder="Ej. López"
+                        autocomplete="additional-name" required />
+                    <small class="help">Solo letras y espacios (2 a 40 caracteres).</small>
+                    <p class="error" id="error-apellido2" aria-live="polite"></p>
+                </div>
+
+                <!-- Campo: Fecha de nacimiento -->
+                <div class="field">
+                    <label for="fechaNacimiento">Fecha de nacimiento</label>
+                    <input type="date" id="fechaNacimiento" name="fechaNacimiento" required />
+                    <small class="help">Debes tener al menos 18 años.</small>
+                    <p class="error" id="error-fechaNacimiento" aria-live="polite"></p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: Contacto -->
+            <section class="section">
+                <h2>Contacto</h2>
+
+                <!-- Campo: Teléfono -->
+                <div class="field">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="Ej. 612345678" inputmode="tel"
+                        required />
+                    <small class="help">Formato ES típico: 9 dígitos, empieza por 6/7/8/9.</small>
+                    <p class="error" id="error-telefono" aria-live="polite"></p>
+                </div>
+
+                <!-- Campo: Email -->
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Ej. marta@gmail.com" autocomplete="email"
+                        required />
+                    <small class="help">Ejemplo válido: nombre@dominio.com</small>
+                    <p class="error" id="error-email" aria-live="polite"></p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: Botones -->
+            <section class="actions">
+                <button type="submit" class="btn btn-primary">Enviar</button>
+                <button type="reset" class="btn btn-secondary">Limpiar</button>
+            </section>
+
+            <!-- SECCIÓN: Mensaje final -->
+            <p class="success" id="successMsg" aria-live="polite"></p>
+        </form>
+
+        <footer class="footer">
+            <p>DAW · Práctica de validación en cliente</p>
+        </footer>
+    </main>
+
+    <!-- JS externo -->
+    <script src="app.js" defer></script>
+</body>
+
+</html>

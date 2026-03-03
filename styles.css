@@ -1,0 +1,148 @@
+/* =========================
+   SECCIÓN: Base
+========================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: #f6f7fb;
+    color: #1f2937;
+}
+
+/* =========================
+   SECCIÓN: Layout
+========================= */
+.container {
+    max-width: 880px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+.header {
+    margin-bottom: 16px;
+}
+
+.header h1 {
+    margin: 0 0 8px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .06);
+}
+
+/* =========================
+   SECCIÓN: Secciones del form
+========================= */
+.section {
+    padding: 12px 0;
+    border-top: 1px solid #eef2f7;
+}
+
+.section:first-of-type {
+    border-top: none;
+}
+
+.section h2 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+}
+
+/* =========================
+   SECCIÓN: Campos
+========================= */
+.field {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+}
+
+.help {
+    display: block;
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.error {
+    margin: 6px 0 0;
+    color: #b91c1c;
+    font-size: 0.92rem;
+    min-height: 1.1em;
+    /* reserva espacio para que no “salte” el layout */
+}
+
+/* Cuando un input está mal */
+.input-error {
+    border-color: #b91c1c;
+    box-shadow: 0 0 0 3px rgba(185, 28, 28, .12);
+}
+
+/* Cuando un input está bien */
+.input-ok {
+    border-color: #16a34a;
+}
+
+/* =========================
+   SECCIÓN: Botones y mensajes
+========================= */
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-secondary {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.success {
+    margin-top: 12px;
+    color: #166534;
+    font-weight: 600;
+    min-height: 1.2em;
+}
+
+.footer {
+    margin-top: 16px;
+    color: #6b7280;
+    font-size: 0.9rem;
+}

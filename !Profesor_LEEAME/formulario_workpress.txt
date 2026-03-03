@@ -1,0 +1,367 @@
+<style>
+/* =========================
+   SECCIÓN: Base
+========================= */
+* { box-sizing: border-box; }
+
+body{
+  margin:0;
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:#f6f7fb;
+  color:#1f2937;
+}
+
+/* =========================
+   SECCIÓN: Layout
+========================= */
+.container{
+  max-width:880px;
+  margin:40px auto;
+  padding:0 16px;
+}
+
+.header{ margin-bottom:16px; }
+
+.header h1{ margin:0 0 8px; }
+
+.card{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 6px 18px rgba(0,0,0,.06);
+}
+
+/* =========================
+   SECCIÓN: Secciones del form
+========================= */
+.section{
+  padding:12px 0;
+  border-top:1px solid #eef2f7;
+}
+
+.section:first-of-type{ border-top:none; }
+
+.section h2{
+  margin:0 0 12px;
+  font-size:1.05rem;
+}
+
+/* =========================
+   SECCIÓN: Campos
+========================= */
+.field{ margin-bottom:14px; }
+
+label{
+  display:block;
+  font-weight:600;
+  margin-bottom:6px;
+}
+
+input{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #d1d5db;
+  border-radius:10px;
+  outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+
+input:focus{
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+.help{
+  display:block;
+  margin-top:6px;
+  color:#6b7280;
+  font-size:.9rem;
+}
+
+.error{
+  margin:6px 0 0;
+  color:#b91c1c;
+  font-size:.92rem;
+  min-height:1.1em;
+}
+
+.input-error{
+  border-color:#b91c1c;
+  box-shadow:0 0 0 3px rgba(185,28,28,.12);
+}
+
+.input-ok{ border-color:#16a34a; }
+
+/* =========================
+   SECCIÓN: Botones y mensajes
+========================= */
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.btn{
+  border:0;
+  border-radius:10px;
+  padding:10px 14px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.btn-primary{ background:#2563eb; color:#fff; }
+.btn-secondary{ background:#e5e7eb; color:#111827; }
+
+.success{
+  margin-top:12px;
+  color:#166534;
+  font-weight:600;
+  min-height:1.2em;
+}
+
+.footer{
+  margin-top:16px;
+  color:#6b7280;
+  font-size:.9rem;
+}
+</style>
+
+<main class="container">
+  <header class="header">
+    <h1>Formulario de registro</h1>
+    <p>Validación en el cliente con JavaScript + expresiones regulares.</p>
+  </header>
+
+  <form id="registroForm" class="card" novalidate>
+    <section class="section">
+      <h2>Datos personales</h2>
+
+      <div class="field">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej. Marta" autocomplete="given-name" required />
+        <small class="help">Solo letras y espacios (2 a 40 caracteres).</small>
+        <p class="error" id="error-nombre" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="apellido1">Apellido 1</label>
+        <input type="text" id="apellido1" name="apellido1" placeholder="Ej. García" autocomplete="family-name" required />
+        <small class="help">Solo letras y espacios (2 a 40 caracteres).</small>
+        <p class="error" id="error-apellido1" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="apellido2">Apellido 2</label>
+        <input type="text" id="apellido2" name="apellido2" placeholder="Ej. López" autocomplete="additional-name" required />
+        <small class="help">Solo letras y espacios (2 a 40 caracteres).</small>
+        <p class="error" id="error-apellido2" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="fechaNacimiento">Fecha de nacimiento</label>
+        <input type="date" id="fechaNacimiento" name="fechaNacimiento" required />
+        <small class="help">Debes tener al menos 18 años.</small>
+        <p class="error" id="error-fechaNacimiento" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Contacto</h2>
+
+      <div class="field">
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="Ej. 612345678" inputmode="tel" required />
+        <small class="help">Formato ES típico: 9 dígitos, empieza por 6/7/8/9.</small>
+        <p class="error" id="error-telefono" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Ej. marta@gmail.com" autocomplete="email" required />
+        <small class="help">Ejemplo válido: nombre@dominio.com</small>
+        <p class="error" id="error-email" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button type="submit" class="btn btn-primary">Enviar</button>
+      <button type="reset" class="btn btn-secondary">Limpiar</button>
+    </section>
+
+    <p class="success" id="successMsg" aria-live="polite"></p>
+  </form>
+
+  <footer class="footer">
+    <p>DAW · Práctica de validación en cliente</p>
+  </footer>
+</main>
+
+<link rel="stylesheet" href="/wordpresss/wp-content/themes/twentytwentyfour/form.css">
+<script src="/wordpresss/wp-content/themes/twentytwentyfour/form.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Selecciona al formulario por su ID
+  const form = document.querySelector("#registroForm");
+  if (!form) return; // seguridad por si WP no lo renderiza
+
+  // Campos del formulario
+  const inputNombre = document.querySelector("#nombre");
+  const inputApellido1 = document.querySelector("#apellido1");
+  const inputApellido2 = document.querySelector("#apellido2");
+  const inputFechaNacimiento = document.querySelector("#fechaNacimiento");
+  const inputTelefono = document.querySelector("#telefono");
+  const inputEmail = document.querySelector("#email");
+
+  // Mensaje final
+  const successMsg = document.querySelector("#successMsg");
+
+  // Elementos de error
+  const errorNombre = document.querySelector("#error-nombre");
+  const errorApellido1 = document.querySelector("#error-apellido1");
+  const errorApellido2 = document.querySelector("#error-apellido2");
+  const errorFechaNacimiento = document.querySelector("#error-fechaNacimiento");
+  const errorTelefono = document.querySelector("#error-telefono");
+  const errorEmail = document.querySelector("#error-email");
+
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("JS cargado ✅");
+  alert("JS cargado ✅");
+  // ... resto de tu código
+});
+
+
+
+
+  // RegEx
+  const regNombre = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s]{2,40}$/;
+  const regTelefonoES = /^[6789]\d{8}$/;
+  const regEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setError(input, errorElement, message) {
+    errorElement.textContent = message;
+    input.classList.add("input-error");
+    input.classList.remove("input-ok");
+  }
+
+  function setOk(input, errorElement) {
+    errorElement.textContent = "";
+    input.classList.remove("input-error");
+    input.classList.add("input-ok");
+  }
+
+  function limpiarMensajeFinal() {
+    successMsg.textContent = "";
+  }
+
+  function validarNombre() {
+    const valor = inputNombre.value.trim();
+    if (!valor) return (setError(inputNombre, errorNombre, "El nombre es obligatorio."), false);
+    if (!regNombre.test(valor)) return (setError(inputNombre, errorNombre, "Nombre inválido: usa solo letras y espacios (2-40)."), false);
+    setOk(inputNombre, errorNombre);
+    return true;
+  }
+
+  function validarApellido1() {
+    const valor = inputApellido1.value.trim();
+    if (!valor) return (setError(inputApellido1, errorApellido1, "El primer apellido es obligatorio."), false);
+    if (!regNombre.test(valor)) return (setError(inputApellido1, errorApellido1, "Apellido inválido: usa solo letras y espacios (2-40)."), false);
+    setOk(inputApellido1, errorApellido1);
+    return true;
+  }
+
+  function validarApellido2() {
+    const valor = inputApellido2.value.trim();
+    if (!valor) return (setError(inputApellido2, errorApellido2, "El segundo apellido es obligatorio."), false);
+    if (!regNombre.test(valor)) return (setError(inputApellido2, errorApellido2, "Apellido inválido: usa solo letras y espacios (2-40)."), false);
+    setOk(inputApellido2, errorApellido2);
+    return true;
+  }
+
+  function validarFechaNacimiento() {
+    const valor = inputFechaNacimiento.value;
+    if (!valor) return (setError(inputFechaNacimiento, errorFechaNacimiento, "La fecha de nacimiento es obligatoria."), false);
+
+    const fechaNac = new Date(valor);
+    const hoy = new Date();
+
+    let edad = hoy.getFullYear() - fechaNac.getFullYear();
+    const m = hoy.getMonth() - fechaNac.getMonth();
+    if (m < 0 || (m === 0 && hoy.getDate() < fechaNac.getDate())) edad--;
+
+    if (Number.isNaN(fechaNac.getTime())) return (setError(inputFechaNacimiento, errorFechaNacimiento, "La fecha no es válida."), false);
+    if (fechaNac > hoy) return (setError(inputFechaNacimiento, errorFechaNacimiento, "La fecha no puede ser futura."), false);
+    if (edad < 18) return (setError(inputFechaNacimiento, errorFechaNacimiento, "Debes tener al menos 18 años."), false);
+
+    setOk(inputFechaNacimiento, errorFechaNacimiento);
+    return true;
+  }
+
+  function validarTelefono() {
+    const valor = inputTelefono.value.trim();
+    if (!valor) return (setError(inputTelefono, errorTelefono, "El teléfono es obligatorio."), false);
+    if (!regTelefonoES.test(valor)) return (setError(inputTelefono, errorTelefono, "Teléfono inválido. Ejemplo: 612345678"), false);
+    setOk(inputTelefono, errorTelefono);
+    return true;
+  }
+
+  function validarEmail() {
+    const valor = inputEmail.value.trim();
+    if (!valor) return (setError(inputEmail, errorEmail, "El email es obligatorio."), false);
+    if (!regEmail.test(valor)) return (setError(inputEmail, errorEmail, "Email inválido. Ejemplo: nombre@dominio.com"), false);
+    setOk(inputEmail, errorEmail);
+    return true;
+  }
+
+  function validarFormulario() {
+    const okNombre = validarNombre();
+    const okApe1 = validarApellido1();
+    const okApe2 = validarApellido2();
+    const okFecha = validarFechaNacimiento();
+    const okTlf = validarTelefono();
+    const okMail = validarEmail();
+    return okNombre && okApe1 && okApe2 && okFecha && okTlf && okMail;
+  }
+
+  form.addEventListener("submit", (e) => {
+    limpiarMensajeFinal();
+
+    const todoOk = validarFormulario();
+    if (!todoOk) {
+      e.preventDefault();
+      successMsg.textContent = "Revisa los campos marcados en rojo.";
+      return;
+    }
+
+    e.preventDefault();
+    successMsg.textContent = "✅ Formulario válido. (Simulación de envío)";
+  });
+
+  form.addEventListener("reset", () => {
+    [inputNombre, inputApellido1, inputApellido2, inputFechaNacimiento, inputTelefono, inputEmail].forEach((inp) => {
+      inp.classList.remove("input-error", "input-ok");
+    });
+
+    [errorNombre, errorApellido1, errorApellido2, errorFechaNacimiento, errorTelefono, errorEmail].forEach((el) => {
+      el.textContent = "";
+    });
+
+    limpiarMensajeFinal();
+  });
+
+  // Validación “en vivo”
+  inputNombre.addEventListener("blur", validarNombre);
+  inputApellido1.addEventListener("blur", validarApellido1);
+  inputApellido2.addEventListener("blur", validarApellido2);
+  inputFechaNacimiento.addEventListener("blur", validarFechaNacimiento);
+  inputTelefono.addEventListener("blur", validarTelefono);
+  inputEmail.addEventListener("blur", validarEmail);
+
+  inputNombre.addEventListener("input", validarNombre);
+  inputApellido1.addEventListener("input", validarApellido1);
+  inputApellido2.addEventListener("input", validarApellido2);
+  inputTelefono.addEventListener("input", validarTelefono);
+  inputEmail.addEventListener("input", validarEmail);
+});
+</script>
